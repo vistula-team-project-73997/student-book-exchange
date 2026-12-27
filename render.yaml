@@ -24,3 +24,7 @@ services:
         fromDatabase:
           name: folio-db-73997
           property: password
+      - key: DB_NAME
+        fromDatabase:
+          name: folio-db-73997
+          property: database
