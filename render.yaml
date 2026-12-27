@@ -1,0 +1,26 @@
+databases:
+  - name: folio-db-73997
+    databaseName: folio
+    region: frankfurt
+    plan: free
+    ipAllowList: []
+services:
+  - type: web
+    name: folio-73997
+    runtime: docker
+    plan: free
+    region: frankfurt
+    healthCheckPath: /api/health
+    envVars:
+      - key: DB_HOST
+        fromDatabase:
+          name: folio-db-73997
+          property: host
+      - key: DB_USER
+        fromDatabase:
+          name: folio-db-73997
+          property: user
+      - key: DB_PASSWORD
+        fromDatabase:
+          name: folio-db-73997
+          property: password

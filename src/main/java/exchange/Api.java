@@ -157,8 +157,8 @@ public class Api {
             }
             case "decline" -> { require(owner); check(pending); status = "Declined"; }
             case "cancel" -> {
-                require(reader || (owner && accepted));
-                check(pending || accepted);
+                require(reader || owner);
+                check((pending && reader) || accepted);
                 if (accepted) db.update("UPDATE books SET state='Available' WHERE id=?",book);
                 status = "Cancelled";
             }
@@ -173,8 +173,15 @@ public class Api {
         db.update("UPDATE requests SET status=?,pickup=? WHERE id=?",status,pickup,id);
     }
 
+    @ExceptionHandler(org.springframework.web.bind.MethodArgumentNotValidException.class)
+    @ResponseStatus(BAD_REQUEST)
+    Map<String,String> invalid() {
+        return Map.of("error","Invalid or missing fields. Check length and required values.");
+    }
+
     @ExceptionHandler(ResponseStatusException.class)
     org.springframework.http.ResponseEntity<?> problem(ResponseStatusException ex) {
         return org.springframework.http.ResponseEntity.status(ex.getStatusCode()).body(Map.of("error", ex.getReason()));
     }
 }
+

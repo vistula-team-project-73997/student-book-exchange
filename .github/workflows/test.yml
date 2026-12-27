@@ -1,0 +1,30 @@
+name: Verify Folio
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  integration:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_PASSWORD: local_ci_only
+          POSTGRES_DB: folio
+        ports:
+          - 5432:5432
+        options: --health-cmd "pg_isready -U postgres" --health-interval 5s --health-timeout 4s --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+      - run: node --check src/main/resources/static/app.js
+      - run: ./mvnw -B verify
+      - run: ./mvnw -B test
+        env:
+          TEST_URL: jdbc:postgresql://localhost:5432/folio
+          TEST_USER: postgres
+          TEST_PASSWORD: local_ci_only
