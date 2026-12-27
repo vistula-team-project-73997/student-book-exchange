@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Folio · Student Book Exchange</title>
+<link rel="stylesheet" href="/style.css"><script defer src="/app.js"></script>
+</head><body>
+<header><nav>
+<button class="brand" data-do="browse"><svg width="35" height="32" viewBox="0 0 35 32" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M17 28Q10 22 2 24V5Q10 3 17 10Q23 3 32 5V24Q24 22 17 28V10M7 1Q12 1 17 6Q22 1 27 1"/></svg>Folio</button>
+<button data-do="browse" id="browse">Browse</button><button data-do="desk" id="desk">My desk</button>
+<button id="account" data-do="auth">Sign in</button><button class="primary" data-do="list">＋ List a book</button>
+</nav></header>
+<main>
+<section id="catalog">
+<div class="hero">
+<small>STUDENT BOOK EXCHANGE</small>
+<h1>Pass a book <i>on.</i></h1>
+<p>Find your next read or share a textbook on campus.</p>
+<svg class="art" viewBox="0 0 370 200" aria-hidden="true">
+<circle cx="191" cy="106" r="90" fill="#ffda88"/>
+<g stroke="#123f34" stroke-width="2.7" stroke-linejoin="round">
+<g transform="rotate(-6 180 140)">
+<path fill="#206b51" d="M74 139H288V176H74C51 176 51 139 74 139Z"/>
+<path fill="#fff5df" d="M91 145H288Q282 158 288 170H91Q76 158 91 145Z"/>
+<path d="M102 154H250M163 161H275"/>
+<path fill="#e87242" d="M109 97H299C325 97 325 139 299 139H109Z"/>
+<path fill="#fff5df" d="M109 103H279Q298 118 279 133H109Q117 117 109 103Z"/>
+<path d="M127 113H209M187 124H270"/>
+<path fill="#206b51" d="M157 115H180V151L168 142L157 151Z"/>
+</g>
+<g transform="rotate(8 170 80)">
+<path fill="#96b9f1" d="M79 57H262V94H79C54 94 54 57 79 57Z"/>
+<path fill="#fff5df" d="M100 63H262Q255 76 262 88H100Q85 76 100 63Z"/>
+<path d="M107 74H211M140 80H248"/>
+<path fill="#fff5df" d="M182 57Q141 26 86 43L97 18Q155 14 182 57Q211 15 261 23L269 48Q226 31 182 57Z"/>
+</g>
+<path fill="#fff" d="M46 70Q46 89 30 90Q46 91 46 109Q48 91 62 90Q47 89 46 70ZM316 17Q316 41 297 43Q316 46 316 66Q318 46 337 43Q318 41 316 17Z"/>
+<path d="M61 33L49 22M74 24L70 8M329 97L343 87M335 110L353 109"/>
+</g></svg></div>
+<div class="tools"><h2>Bookshelf</h2><label class="search"><svg width="21" height="21" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="9" r="6"/><path d="M14 14L20 20"/></svg><input id="query" type="search" aria-label="Search books" placeholder="Search title or author"></label>
+<select id="sort" aria-label="Sort books"><option>Newest first</option><option>Title A–Z</option></select></div>
+<div id="filters"></div>
+</section>
+<section id="results" aria-live="polite">Loading books…</section>
+</main>
+<dialog><button class="close" data-do="close" aria-label="Close">×</button><div id="modal"></div><p role="alert" id="error"></p></dialog>
+<div id="toast" role="status"></div>
+</body></html>
