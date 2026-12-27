@@ -1,5 +1,7 @@
 # Folio · Student Book Exchange
 
+**[Open Folio](https://folio-73997.onrender.com/)** · [Database health](https://folio-73997.onrender.com/api/health) · [Public catalogue API](https://folio-73997.onrender.com/api/books)
+
 [Repository](https://github.com/vistula-team-project-73997/student-book-exchange) · [Integration checks](https://github.com/vistula-team-project-73997/student-book-exchange/actions) · [Pull request](https://github.com/vistula-team-project-73997/student-book-exchange/pull/1) · [Defence exercises](docs/defence.md)
 
 Students offer physical books for a giveaway or a swap. Search by title, author or subject, send an offer, agree on a public meeting place and record the handoff. A listing represents one copy. A proposed swap is described in the message. Folio tracks the listed copy only.
@@ -124,4 +126,3 @@ Deploy [render.yaml](render.yaml) as a Render Blueprint using the main branch. S
 **Hosting limit.** [Free Render PostgreSQL](https://render.com/docs/free) expires after 30 days. The initial database was provisioned on 27 December 2026 and is expected to expire on 26 January 2027. Before expiry, migrate to a continuing PostgreSQL instance if assessment is ongoing. Pause writes, export with pg_dump, restore into an empty database with pg_restore, verify row counts, then set DB_URL with TLS and replace DB_USER and DB_PASSWORD. Redeploy and verify existing accounts and listings. Restrict database access to the intended service. Do not rely on the web container filesystem for persistence.
 
 This classroom application uses self-registration without identity verification or password recovery. Use aliases and public meeting locations. It lacks moderation, rate limiting and pagination for a campus-wide launch.
-
