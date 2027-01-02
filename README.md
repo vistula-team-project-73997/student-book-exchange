@@ -6,7 +6,14 @@
 
 Students offer physical books for a giveaway or a swap. Search by title, author or subject, send an offer, agree on a public meeting place and record the handoff. A listing represents one copy. A proposed swap is described in the message. Folio tracks the listed copy only.
 
-**Individual project · 73997.** The student selected the project and is responsible for the frontend, Java API, SQL, testing, deployment, documentation and individual demonstration. Codex assisted with design, code generation, debugging, test execution, Git operations and documentation. The branch and pull request document individual development. There is no second contributor or peer review.
+## Team and contributions
+
+| Student | Scope | Evidence and status |
+|---|---|---|
+| [73997](https://github.com/vistula-team-project-73997) | Original application, exchange workflow, authentication, database, integration tests, deployment and documentation | [Initial implementation and verification](https://github.com/vistula-team-project-73997/student-book-exchange/pull/1) completed before the team formed |
+| [Sylvain Mwanangu · 74169](https://github.com/vistula-team-project-74169) | Catalogue filtering by book condition, combined search, SQL parameters and regression tests | Assigned. [Sylvain’s pull requests](https://github.com/vistula-team-project-73997/student-book-exchange/pulls?q=is%3Apr+author%3Avistula-team-project-74169) will document his changes after review and testing. |
+
+Codex assisted with implementation, debugging, testing, deployment, Git operations, documentation and a draft of the condition filter. The original pull request records individual development. Each team member is responsible for understanding and demonstrating their own contribution.
 
 ![Catalogue preview captured in a running local browser](docs/shelf.jpg)
 
