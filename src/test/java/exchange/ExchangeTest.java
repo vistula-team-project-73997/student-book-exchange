@@ -90,6 +90,22 @@ class ExchangeTest {
         a.call("DELETE",path,"",404);
     }
 
+    @Test void conditionCombinesWithSearchAndSubject() throws Exception {
+        var seller=new Student("conditionowner");
+        var visitor=new Student(null);
+        String title=BOOK.replace("Effective Java","Condition Study");
+        for (String quality : List.of("Fair","Good","Like new"))
+            seller.call("POST","books",title.replace("Good",quality),201);
+        String query="books?q=coNDiTion&subject=Computing";
+        assertEquals(3,visitor.get(query).size());
+        var result=visitor.get(query+"&quality=Like%20new");
+        assertEquals(1,result.size());
+        assertEquals("Like new",result.get(0).get("quality").asString());
+        assertEquals(0,visitor.get("books?q=condition&subject=Arts&quality=Fair").size());
+        assertEquals(0,visitor.get("books?q=missingtitle&quality=Good").size());
+        visitor.call("GET","books?quality=Damaged","",400);
+    }
+
     @Test void cancellationReopensBook() throws Exception {
         var a=new Student("owner");
         var b=new Student("reader");

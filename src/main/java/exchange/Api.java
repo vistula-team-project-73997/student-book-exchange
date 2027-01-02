@@ -55,12 +55,17 @@ public class Api {
 
     @GetMapping("/books")
     List<Map<String,Object>> books(@RequestParam(defaultValue="") String q,
-                                    @RequestParam(defaultValue="") String subject) {
+                                    @RequestParam(defaultValue="") String subject,
+                                    @RequestParam(defaultValue="") String quality) {
+        if (!Set.of("", "Like new", "Good", "Fair").contains(quality))
+            throw new ResponseStatusException(BAD_REQUEST, "Choose Like new, Good or Fair.");
         return db.queryForList("""
             SELECT * FROM books WHERE state='Available'
             AND (position(lower(?) in lower(title))>0 OR position(lower(?) in lower(author))>0)
-            AND (?='' OR subject=?) ORDER BY id DESC
-            """, q.strip(),q.strip(),subject,subject);
+            AND (?='' OR subject=?)
+            AND (?='' OR quality=?)
+            ORDER BY id DESC
+            """, q.strip(),q.strip(),subject,subject,quality,quality);
     }
 
     @GetMapping("/desk")

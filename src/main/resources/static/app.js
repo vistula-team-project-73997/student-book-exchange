@@ -40,16 +40,25 @@ function cover(b){
     `<ellipse cx="50" cy="25" rx="${46-i*5}" ry="${24-i*2.7}"/>`).join('');
   return `<div aria-hidden="true" class="stage ${esc(b.subject)}"><div class="cover"><strong>${esc(b.title)}</strong><svg viewBox="0 0 100 50" fill="none" stroke="currentColor">${pattern}</svg><span>${esc(b.author)}</span></div></div>`;
 }
+function resetSearch(){
+  filter='';
+  $('#query').value='';
+  $('#quality').value='';
+}
 function showBooks(){
   const q=$('#query').value.toLowerCase().trim();
-  const list=books.filter(b=>(!filter||b.subject===filter)&&[b.title,b.author].some(s=>s.toLowerCase().includes(q)));
+  const quality=$('#quality').value;
+  const list=books.filter(b=>
+    (!filter||b.subject===filter) &&
+    (!quality||b.quality===quality) &&
+    [b.title,b.author].some(s=>s.toLowerCase().includes(q)));
   if($('#sort').selectedIndex) list.sort((a,b)=>a.title.localeCompare(b.title));
   $('#filters').innerHTML=['',...subjects].map(s=>button('filter',s||'All books',s,s===filter?'selected':'')).join('');
   $('#results').innerHTML=(books===examples?'<p>No live listings yet. These sample covers preview the shelf. List a book to get started.</p>':'')+
     (list.length?`<div class="grid">${list.map(b=>`<button class="card" data-do="detail" data-id="${b.id}">
       ${cover(b)}<div class="info"><small>${esc(b.subject)} · ${esc(b.quality)}</small>
       <strong>${esc(b.title)}</strong><span>${esc(b.author)}</span></div></button>`).join('')}</div>`:
-    '<div class="empty"><h3>No matching books</h3><p>Try a different title, author or subject.</p>'+button('clear','Clear filters')+'</div>');
+    '<div class="empty"><h3>No matching books</h3><p>Try another title, author, subject or condition.</p>'+button('clear','Clear filters')+'</div>');
 }
 function showDesk(){
   const incoming=requests.filter(r=>r.seller===user);
@@ -127,10 +136,10 @@ document.addEventListener('click',async e=>{
     case 'list': return user?listing():auth();
     case 'edit': return listing(b);
     case 'detail': return details(b);
-    case 'clear': $('#query').value='';filter='';return showBooks();
+    case 'clear': resetSearch();return showBooks();
     case 'filter': filter=id;return showBooks();
     case 'desk': if(!user)return auth();return load('desk');
-    case 'browse': filter='';$('#query').value='';return load('browse');
+    case 'browse': resetSearch();return load('browse');
     case 'retry':return start();
     case 'logout':
       try{await api('logout','POST');await start();}catch(e){toast(e.message);}return;
@@ -155,11 +164,11 @@ document.addEventListener('submit',async e=>{
     else await api('requests/'+id,'PATCH',{action,...data});
     $('dialog').close();
     toast(({save:'Listing saved',request:'Request sent',login:'Signed in',register:'Account created'})[action]||'Desk updated');
-    if(action==='save'){filter='';$('#query').value='';}
+    if(action==='save')resetSearch();
     await load(action==='save'?'browse':['register','login'].includes(action)?view:'desk');
   }catch(e){$('#error').textContent=e.message;}finally{submit.disabled=false;}
 });
-$('#query').oninput=$('#sort').onchange=showBooks;
+$('#query').oninput=$('#sort').onchange=$('#quality').onchange=showBooks;
 async function start(){
   try{await session();await load('browse');}
   catch(e){$('#results').innerHTML='Connection failed. '+button('retry','Retry');}
