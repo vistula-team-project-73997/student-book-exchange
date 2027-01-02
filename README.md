@@ -13,7 +13,7 @@ Students offer physical books for a giveaway or a swap. Search by title, author 
 | [73997](https://github.com/vistula-team-project-73997) | Original application, exchange workflow, authentication, database, integration tests, deployment and documentation | [Initial implementation and verification](https://github.com/vistula-team-project-73997/student-book-exchange/pull/1) completed before the team formed |
 | [Sylvain Mwanangu · 74169](https://github.com/vistula-team-project-74169) | Catalogue filtering by book condition, combined search, SQL parameters and regression tests | Assigned. [Sylvain’s pull requests](https://github.com/vistula-team-project-73997/student-book-exchange/pulls?q=is%3Apr+author%3Avistula-team-project-74169) will document his changes after review and testing. |
 
-Codex assisted with implementation, debugging, testing, deployment, Git operations, documentation and a draft of the condition filter. The original pull request records individual development. Each team member is responsible for understanding and demonstrating their own contribution.
+The [condition filter draft](https://github.com/vistula-team-project-73997/student-book-exchange/tree/feature/condition-filter) is on a separate branch for review and testing. The deployed catalogue currently supports title, author and subject searches.
 
 ![Catalogue preview captured in a running local browser](docs/shelf.jpg)
 
